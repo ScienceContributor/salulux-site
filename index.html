@@ -810,6 +810,7 @@ html[data-src="cheminv"] .inv,html[data-src="sheet"] .inv{display:none}
   const f = document.getElementById('jform'), msg = document.getElementById('jmsg'), btn = document.getElementById('jsend');
   const say = (t, cls) => { msg.textContent = t; msg.className = 'jmsg' + (cls ? ' ' + cls : ''); };
   const onSite = /(^|\.)salulux\.com$/i.test(location.hostname);
+  const PRICE = (document.querySelector('.decide b') || {}).textContent || '';
   f.addEventListener('submit', async e => {
     e.preventDefault();
     const name = document.getElementById('jname').value.trim();
@@ -820,7 +821,7 @@ html[data-src="cheminv"] .inv,html[data-src="sheet"] .inv{display:none}
     btn.disabled = true; say('Sending…');
     try {
       const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify({access_key: ACCESS_KEY, name, email, subject: 'ShelfSync pilot sign-up: ' + name, from_name: 'ShelfSync site', botcheck: ''})});
+        body: JSON.stringify({access_key: ACCESS_KEY, name, email, price_shown: PRICE, page: location.pathname, subject: 'ShelfSync pilot sign-up (' + PRICE + '): ' + name, from_name: 'ShelfSync site', botcheck: ''})});
       const j = await r.json().catch(() => ({}));
       if (r.ok && String(j.success) === 'true') { f.reset(); say('Thanks, ' + name + '. We’ll be in touch.', 'ok'); }
       else throw new Error('rejected');

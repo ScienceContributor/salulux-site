@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* Plan: one dark world. Black full-width bands, condensed uppercase headlines set low and left, hairline rules, outline buttons. Few words; pictures, a working screen and live diagrams carry the page. Green appears only where a scan saves something. */
-:root{--bg:#000;--ink:#f4f5f6;--mute:#9aa1aa;--rule:rgba(255,255,255,.18);--ok:#3ddc84;--warn:#f5b942;--display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
+:root{--bg:#0c0c0b;--ink:#f4f5f6;--mute:#9aa1aa;--rule:rgba(255,255,255,.18);--ok:#3ddc84;--warn:#f5b942;--display:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;--body:"Barlow","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -33,6 +33,11 @@ section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--rule)}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#000}
 [data-db="ours"] .only-yours,[data-db="yours"] .only-ours{display:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Background: warm off-black with fine grain; a darkened photo of a real lab shelf behind the top of the page. */
+html{background:var(--bg)}
+body{position:relative;background:transparent}
+body::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;height:min(118svh,1150px);background:linear-gradient(180deg,rgba(12,12,11,.35) 0%,rgba(12,12,11,.72) 50%,var(--bg) 100%),url(lab-shelf.jpg) center 35%/cover no-repeat;pointer-events:none}
+body::after{content:"";position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1029,6 +1034,21 @@ html[data-src="cheminv"] .inv,html[data-src="sheet"] .inv{display:none}
   } catch (e) {}
 })();
 </script>
+<style>
+/* Less template: sentence-case headings and labels, and plain rules in place of boxed card grids. */
+h1,h2,h3{text-transform:none;letter-spacing:-.005em}
+h2{font-size:clamp(2.4rem,5vw,4rem);line-height:1}
+:is(.eyebrow,.dday,.real figcaption,.specs dt,.specs dd,.facts b,.mhead,.invbox small,.tline b,.mdiv b,.move .n,.shot figcaption,.lscan){text-transform:none;letter-spacing:.01em}
+.eyebrow{font-size:.875rem}
+.feats{background:none;border:0;gap:clamp(28px,3.4vw,44px) clamp(24px,4vw,56px)}
+.feats li{background:none;padding:18px 0 0;border-top:1px solid var(--rule)}
+.feats li:last-child{grid-column:auto}
+.setup,.decide{background:none;border:0;gap:clamp(20px,3vw,44px)}
+.setup>div,.decide>div{background:none;padding:18px 0 0;border-top:1px solid var(--rule)}
+.real{background:none;border:0;gap:clamp(10px,2vw,24px)}
+.real figure{background:none;padding:18px 0 0;border-top:1px solid var(--rule)}
+.join{align-items:center}
+</style>
 <style>
 footer{padding:28px 0 40px;border-top:1px solid var(--rule);font-size:.8125rem;color:var(--mute)}
 footer .wrap{display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}

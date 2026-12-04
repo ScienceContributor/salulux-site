@@ -79,7 +79,7 @@ section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--rule)}
 </style>
 <header id="top">
   <nav class="nav wrap" aria-label="Sections">
-    <a class="mark" href="#top">ShelfSync<small>by Salulux</small></a>
+    <a class="mark" href="#top">ShelfSync<small>by Salulux, Inc.</small></a>
     <ul>
       <li><a class="link" href="#try">Virtual product demo</a></li>
       <li><a class="link" href="#pilot">Try our pilot</a></li>
@@ -297,6 +297,7 @@ section{padding-block:clamp(64px,9vw,120px);border-top:1px solid var(--rule)}
 .lscan::after{content:"↓";position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;color:var(--mute);font-size:.875rem;line-height:1;letter-spacing:0}
 .lscan.none{border-color:transparent}
 .lscan.none>*{visibility:hidden}
+.lscan.none::after{content:none}
 .lwho{display:flex;align-items:flex-start;gap:7px;text-wrap:balance}
 .lwho svg{flex:none;width:13px;height:13px;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
 .lfield{display:flex;align-items:center;gap:8px;min-width:0;padding:7px 13px;border:1px solid var(--mute);border-radius:999px;font-size:.9375rem}
